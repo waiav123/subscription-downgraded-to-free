@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscription Downgraded to Free: Four Different Events Behind One Search</title>
+<meta name="description" content="A paid plan dropping back to free is four separate events: a billing failure, a scheduled cancellation, a refund reversal, or an account-level suspension. Each has a different owner and a different fix. This page compares ChatGPT, Claude, Gemini, Copilot and Perplexity side by side, and marks every timing figure that no vendor publishes.">
+<link rel="canonical" href="https://waiav123.github.io/subscription-downgraded-to-free/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Subscription Downgraded to Free: Four Different Events Behind One Search">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why did my paid subscription drop back to the free plan?","acceptedAnswer":{"@type":"Answer","text":"There are four different causes and they look identical from the outside: a failed renewal charge, a cancellation you scheduled earlier that has now reached its end date, a refund that reversed the charge, or an account-level restriction. The plan state on the billing page tells you which one applies, and each of the four is owned by a different party."}},
+{"@type":"Question","name":"Does paying again restore the paid plan?","acceptedAnswer":{"@type":"Answer","text":"Only for the billing-failure case, and only if the outstanding invoice is genuinely unsettled. A new card added to the account does not clear an unpaid invoice by itself, and it does not re-authorise future automatic charges. If the cause was a cancellation, a refund or a restriction, paying does nothing at all."}},
+{"@type":"Question","name":"How long is the grace period before a plan drops to free?","acceptedAnswer":{"@type":"Answer","text":"No vendor covered here publishes a number of days for a failed payment before access drops. The billing help pages describe the downgrade as a consequence of the payment failing, and describe recovery as steps you take, but they do not attach a duration to the window. Any specific day count you read is community observation or an estimate."}},
+{"@type":"Question","name":"Will I lose my data when the plan drops to free?","acceptedAnswer":{"@type":"Answer","text":"Plan state and account data are separate records. A downgrade changes which features and limits apply; it does not delete the account itself. The risk that does exist is feature-level: items that only exist inside a paid tier, such as projects, higher limits or extended history, can become inaccessible while the plan is free even though nothing was deleted."}},
+{"@type":"Question","name":"Can a downgrade happen without any email?","acceptedAnswer":{"@type":"Answer","text":"Yes. A scheduled cancellation that reaches its end date produces no failure event, so there is nothing to notify you about beyond the original confirmation. That is why a silent downgrade is almost always the scheduled-cancellation case rather than a billing failure, which usually does generate a notice."}}
+]}
+</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.lead{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f1eb;font-weight:600}
+code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--line);background:#fff;color:#333;font-size:14px}
+.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">Payment Error Notes</a>
+    <nav>
+      <a href="#four">Four events</a>
+      <a href="#compare">Side by side</a>
+      <a href="#missing">The missing numbers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Subscription downgraded to free: four different events behind one search</h1>
+  <p class="meta">Checked 15 December 2026 · about 1,900 words · 10 minute read</p>
+
+  <p class="lead">A paid plan that has fallen back to free is not one event. It is four, and they look identical from the outside: a charge that failed, a cancellation you set up months ago that has finally reached its date, a refund that reversed the money, or an account-level restriction. Every single-product help article explains one of these four and implies the other three do not exist, which is why people end up paying twice for a problem that a refund or a date change caused.</p>
+
+  <p>This page does the opposite. It puts the four causes in one table, then puts five products side by side, then states plainly which numbers about timing are published and which are not. No cards, no accounts, no services are sold here, and nothing on this page is quoted from a forum.</p>
+
+  <p>It exists because the query is written as one question and has four answers. If you act on the wrong one, the most common outcome is a second charge on an invoice that was never the problem.</p>
+
+  <h2 id="four">The four events, and what each one means</h2>
+
+  <p>Read the first column and pick the row that matches what you actually saw, not what you remember being told. The distinction that matters is whether the subscription ended on its own date or was interrupted by a payment event: a plan that ended on its date is not broken and cannot be fixed by paying.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>What you see</th>
+        <th>What it actually is</th>
+        <th>Who decides what happens next</th>
+        <th>Does paying again fix it</th>
+        <th>Timing published?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>The plan shows free, and there is a failed payment or an unpaid invoice on the same page</td>
+        <td>Billing-driven downgrade</td>
+        <td>The vendor, then your card issuer</td>
+        <td>Sometimes, only if the invoice is genuinely unsettled</td>
+        <td>Consequence is documented; the window length is not</td>
+      </tr>
+      <tr>
+        <td>The plan shows free, the end date printed on the plan matches today, and no error anywhere</td>
+        <td>Scheduled cancellation reaching its end date</td>
+        <td>You, months ago</td>
+        <td>No. A new subscription is a new purchase, not a repair</td>
+        <td>Yes, the end date is stated when you cancel</td>
+      </tr>
+      <tr>
+        <td>The plan shows free and a past charge now shows as refunded or reversed</td>
+        <td>Refund reversal</td>
+        <td>The party that issued the refund</td>
+        <td>No. The money went back on purpose</td>
+        <td>Refund processing time is documented; plan effect is not</td>
+      </tr>
+      <tr>
+        <td>The plan shows free and you cannot sign in, or sign-in lands on a restricted screen</td>
+        <td>Account-level restriction</td>
+        <td>The vendor's trust and safety process</td>
+        <td>No. Payment is not the variable here</td>
+        <td>Not published</td>
+      </tr>
+      <tr>
+        <td>Two accounts on one device, one paid and one not</td>
+        <td>Wrong account, not a downgrade</td>
+        <td>Whoever is signed in</td>
+        <td>No. Sign in with the right identity</td>
+        <td>Not applicable</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The last row is not a joke and it is more common than any of the other four. Plans attach to an identity, and an app that stays signed in to an older account will show free forever no matter how many times you fix billing on the other one. Before any of the work below, confirm the account identifier on the paid receipt and the account identifier in the app are the same string.</p>
+
+  <h3>Why the billing case is the only one people write about</h3>
+
+  <p>Because the other three do not generate an error message. A scheduled cancellation is a success, a refund is a success, and a restriction is a decision. Only a declined charge produces the specific failure state that a help article can walk through, so the entire published literature on this query describes roughly a quarter of the real causes.</p>
+
+  <h2 id="compare">Five products, side by side</h2>
+
+  <p>The shapes are similar but the wording is not, and the wording is what you will be searching for at the moment you need it. Every cell marked "not published" means exactly that: no official page states it, so no page can quote it.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Where the plan state actually lives</th>
+        <th>Failure path documented</th>
+        <th>Grace length published</th>
+        <th>Recovery described</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ChatGPT (billed directly)</td>
+        <td>Billing page on the web, not the app</td>
+        <td>Yes, failed payment leads to downgrade</td>
+        <td>Not published</td>
+        <td>Pay the outstanding invoice, then re-check the card on file</td>
+      </tr>
+      <tr>
+        <td>ChatGPT (App Store)</td>
+        <td>Apple subscription settings</td>
+        <td>Yes, but the retry belongs to Apple</td>
+        <td>Not published by OpenAI</td>
+        <td>Managed entirely in Apple's subscription screen</td>
+      </tr>
+      <tr>
+        <td>Claude Pro</td>
+        <td>Billing page on the web</td>
+        <td>Payment failure reverts the plan</td>
+        <td>Not published</td>
+        <td>Update the payment method, then settle the open invoice</td>
+      </tr>
+      <tr>
+        <td>Gemini / Google One AI</td>
+        <td>Google account subscriptions</td>
+        <td>Yes, via the Google Play billing surface</td>
+        <td>Not published by Google for this product</td>
+        <td>Fix the payment profile, then re-subscribe if the plan already ended</td>
+      </tr>
+      <tr>
+        <td>Copilot Pro</td>
+        <td>Microsoft account services page</td>
+        <td>Yes, subscription state is shown per service</td>
+        <td>Not published</td>
+        <td>Update the payment instrument attached to the Microsoft account</td>
+      </tr>
+      <tr>
+        <td>Perplexity Pro</td>
+        <td>Account billing page</td>
+        <td>Plan reverts when billing does not complete</td>
+        <td>Not published</td>
+        <td>Re-attempt the purchase; there is no partial-credit path</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Reading down the fourth column is the point of the table. Not one of these vendors publishes how long a failed payment leaves the plan alive. That is not a gap in their documentation that someone will fill in later; it is a parameter they keep to themselves, most likely because it varies by region, by payment method and by risk score.</p>
+
+  <div class="callout">
+    Practical consequence: any article that gives you "three days", "seven days" or "thirty days" is describing one observed case. If your case differs, the number is wrong for you, and acting on it early costs money that acting late would not have.
+  </div>
+
+  <h2 id="missing">The numbers that do not exist</h2>
+
+  <p>Four figures show up in nearly every article on this topic. None of them is published. Listing them is more useful than arguing about them, because it tells you what to stop looking for.</p>
+
+  <ul>
+    <li><strong>Retry count.</strong> No vendor states how many times an automatic charge is attempted before the plan reverts. The official pages describe the retry as an action you take from the invoice, not as a schedule the system runs.</li>
+    <li><strong>Retry interval.</strong> Same problem, one level down. Without a published count there cannot be a published interval.</li>
+    <li><strong>Grace length.</strong> Covered above. The downgrade is documented; its timing is not.</li>
+    <li><strong>Success rate after re-payment.</strong> Nobody publishes the proportion of reinstated plans, so any percentage you see is either a survey with an undisclosed sample or an invention.</li>
+  </ul>
+
+  <p>There is a fifth number that does exist and is worth knowing, because it is often mistaken for a grace period: the refund processing time. That figure describes how long money takes to travel back to your card after a refund is approved. It has nothing to do with how long a plan stays alive before it drops.</p>
+
+  <h2>What to check before you pay again</h2>
+
+  <p>The order matters, and it is the reverse of what most people do. Paying first is the expensive mistake, because a payment on an invoice that was already settled creates a duplicate authorisation that can take days to unwind and occasionally does not unwind at all.</p>
+
+  <ol>
+    <li><strong>Open the billing page, not the app.</strong> The plan state you need is the one attached to the invoice list. Apps cache a plan label and can show last week's state.</li>
+    <li><strong>Find the most recent invoice and read its status.</strong> Paid, unpaid or void. If it is paid or void, a second payment is not the fix and the downgrade came from one of the other three causes.</li>
+    <li><strong>Compare the receipt's account identifier with the one in the app.</strong> This takes ten seconds and eliminates the single most common false alarm.</li>
+    <li><strong>Check whether a cancellation is scheduled for a date you set.</strong> If the end date has passed, you are looking at the scheduled case and the plan is behaving correctly.</li>
+    <li><strong>Only then touch the payment method.</strong> And after settling an invoice, confirm that automatic renewal is switched back on. Settling one invoice does not re-authorise the next charge.</li>
+  </ol>
+
+  <p>Step five is where most recoveries fail quietly. The invoice is paid, the plan is back, and three weeks later the same thing happens, because a card was replaced but the renewal authorisation was never re-established.</p>
+
+  <h2 id="faq">Frequently asked</h2>
+
+  <h3>Can the plan drop while I still have days left on the period I paid for?</h3>
+
+  <p>No. A downgrade triggered by a failed charge applies to the next period, not the current one. If you paid through a date, that date is the earliest point at which a downgrade can take effect. Seeing a downgrade before that date means the cause is not billing.</p>
+
+  <h3>Does the free plan keep my history?</h3>
+
+  <p>The account is not deleted, so the records are not deleted either. What changes is access: anything that only exists inside the paid tier can become unavailable, and in some products unavailable is not the same as recoverable on the next upgrade. If a specific artefact matters, export it before the plan ends rather than after.</p>
+
+  <h3>Is a downgrade the same as a ban?</h3>
+
+  <p>No, and the two are worth separating because the recovery paths have nothing in common. A downgrade is a plan state; a ban is an account state. A banned account can show a free plan because no plan is active, which is why the two get confused in forum posts. If sign-in works and the billing page loads, it is not a ban.</p>
+
+  <h3>Can I get the missed days back?</h3>
+
+  <p>Not retroactively. Reinstating a plan starts a new billing period from the moment of purchase. No vendor covered here offers a way to backfill the gap, and none publishes a policy on it, so asking support for the gap is asking for an exception rather than a rule.</p>
+
+  <h3>Why does support keep asking which platform I subscribed on?</h3>
+
+  <p>Because the platform owns the subscription, not the product. If the purchase went through Apple or Google, the vendor's support cannot change the plan state at all and can only tell you where to look. That question is not deflection; it determines whether they have any authority over the record.</p>
+
+  <h2>One line to take away</h2>
+
+  <p>A plan showing free is a state, and four different events produce it. Billing is the loudest and the least common. Read the invoice status before touching a card, and if the invoice is already settled, stop paying and start looking at dates, refunds and account identity instead.</p>
+
+  <p>Related: <a href="https://waiav123.github.io/chatgpt-renewal-failed/">ChatGPT renewal failed: what is published and what is not</a> · <a href="https://waiav123.github.io/charged-but-not-activated/">Charged but the plan never activated</a> · <a href="https://waiav123.github.io/card-declined-ai/">Card declined on an AI subscription</a> · <a href="https://waiav123.github.io/code-51-declined/">Error code 51 declined</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Payment Error Notes · Public documentation only. No accounts, no cards, no services are sold or brokered here.</p>
+  </div>
+</footer>
+
+</body>
+</html>
